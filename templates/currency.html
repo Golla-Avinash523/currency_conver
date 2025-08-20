@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Universal Currency Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='currency.css') }}">
+</head>
+<body>
+    <h2>Currency Converter</h2>
+    <form method="POST">
+        Amount: 
+        <input type="number" step="0.01" name="amount" required><br><br>
+
+        From Currency: 
+        <select name="from_currency" required>
+            <option value="USD">USD - United States Dollar</option>
+            <option value="EUR">EUR - Euro</option>
+            <option value="GBP">GBP - British Pound Sterling</option>
+            <option value="INR">INR - Indian Rupee</option>
+            <option value="JPY">JPY - Japanese Yen</option>
+            <option value="CNY">CNY - Chinese Yuan Renminbi</option>
+            <option value="AUD">AUD - Australian Dollar</option>
+            <option value="CAD">CAD - Canadian Dollar</option>
+            <option value="CHF">CHF - Swiss Franc</option>
+            <option value="NZD">NZD - New Zealand Dollar</option>
+            <option value="SGD">SGD - Singapore Dollar</option>
+            <option value="HKD">HKD - Hong Kong Dollar</option>
+            <option value="SEK">SEK - Swedish Krona</option>
+            <option value="NOK">NOK - Norwegian Krone</option>
+            <option value="DKK">DKK - Danish Krone</option>
+            <option value="RUB">RUB - Russian Ruble</option>
+            <option value="ZAR">ZAR - South African Rand</option>
+            <option value="BRL">BRL - Brazilian Real</option>
+            <option value="MXN">MXN - Mexican Peso</option>
+            <option value="SAR">SAR - Saudi Riyal</option>
+            <option value="AED">AED - UAE Dirham</option>
+            <option value="TRY">TRY - Turkish Lira</option>
+            <option value="THB">THB - Thai Baht</option>
+            <option value="KRW">KRW - South Korean Won</option>
+            <option value="IDR">IDR - Indonesian Rupiah</option>
+            <option value="MYR">MYR - Malaysian Ringgit</option>
+            <option value="PKR">PKR - Pakistani Rupee</option>
+            <option value="EGP">EGP - Egyptian Pound</option>
+            <option value="NGN">NGN - Nigerian Naira</option>
+            <option value="KWD">KWD - Kuwaiti Dinar</option>
+            <option value="QAR">QAR - Qatari Riyal</option>
+            <option value="VND">VND - Vietnamese Dong</option>
+            <option value="ARS">ARS - Argentine Peso</option>
+        </select><br><br>
+
+        To Currency: 
+        <select name="to_currency" required>
+            <option value="USD">USD - United States Dollar</option>
+            <option value="EUR">EUR - Euro</option>
+            <option value="GBP">GBP - British Pound Sterling</option>
+            <option value="INR">INR - Indian Rupee</option>
+            <option value="JPY">JPY - Japanese Yen</option>
+            <option value="CNY">CNY - Chinese Yuan Renminbi</option>
+            <option value="AUD">AUD - Australian Dollar</option>
+            <option value="CAD">CAD - Canadian Dollar</option>
+            <option value="CHF">CHF - Swiss Franc</option>
+            <option value="NZD">NZD - New Zealand Dollar</option>
+            <option value="SGD">SGD - Singapore Dollar</option>
+            <option value="HKD">HKD - Hong Kong Dollar</option>
+            <option value="SEK">SEK - Swedish Krona</option>
+            <option value="NOK">NOK - Norwegian Krone</option>
+            <option value="DKK">DKK - Danish Krone</option>
+            <option value="RUB">RUB - Russian Ruble</option>
+            <option value="ZAR">ZAR - South African Rand</option>
+            <option value="BRL">BRL - Brazilian Real</option>
+            <option value="MXN">MXN - Mexican Peso</option>
+            <option value="SAR">SAR - Saudi Riyal</option>
+            <option value="AED">AED - UAE Dirham</option>
+            <option value="TRY">TRY - Turkish Lira</option>
+            <option value="THB">THB - Thai Baht</option>
+            <option value="KRW">KRW - South Korean Won</option>
+            <option value="IDR">IDR - Indonesian Rupiah</option>
+            <option value="MYR">MYR - Malaysian Ringgit</option>
+            <option value="PKR">PKR - Pakistani Rupee</option>
+            <option value="EGP">EGP - Egyptian Pound</option>
+            <option value="NGN">NGN - Nigerian Naira</option>
+            <option value="KWD">KWD - Kuwaiti Dinar</option>
+            <option value="QAR">QAR - Qatari Riyal</option>
+            <option value="VND">VND - Vietnamese Dong</option>
+            <option value="ARS">ARS - Argentine Peso</option>
+        </select><br><br>
+
+        <button type="submit">Convert</button>
+    </form>
+
+    {% if result %}
+        <h3>Converted Amount: {{ result }}</h3>
+    {% endif %}
+
+    {% if error %}
+        <p style="color:red;">Error: {{ error }}</p>
+    {% endif %}
+
+    <!-- JavaScript should be loaded at the end -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
